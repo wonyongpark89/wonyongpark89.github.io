@@ -7,14 +7,14 @@
 <meta name="description" content="EDUC1039 Week 3: education in France. Meritocracy and secularism.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FFFFFF; --plate:#FFFFFF; --ink:#161C28; --ink2:#444E5E; --rule:#D5DAE3;
   --panel:#EEF1F6; --accent:#23427A; --accent-d:#172C55; --tint:#DFE6F2; --sea:#D3DDEE;
   --rust:#B03A3F; --rust-d:#8A2A30; --rust-t:#F7E3E3; --gold:#9A6512; --gold-t:#F5E8D0; --slate:#5B6577; --slate-t:#E4E8EF;
   --on-dark:#CBD6EA; --on-dark2:#A8BBDC; --dark-rule:#2F4675; --pink-l:#F0A9AD; --pink-t:#F7E3E3;
-  --serif:"Newsreader", Georgia, serif; --sans:"Public Sans", "Segoe UI", sans-serif;
+  --serif:"Bricolage Grotesque", "Segoe UI", sans-serif; --sans:"Instrument Sans", "Segoe UI", sans-serif;
   /* type scale for a 1280×720 slide projected in a lecture theatre */
   --t-title:42px; --t-lead:24.5px; --t-body:21.5px; --t-sub:19.5px; --t-note:17px; --t-src:15px;
 }
@@ -603,6 +603,65 @@ html,body{background:#0E1420}
 .tl.tlc .ev{grid-template-columns:130px 30px 1fr;padding-bottom:15px}
 .tl.tlc::before{left:163px}
 .tl.tlc .tx{font-size:20px}
+</style>
+<style>
+/* ---------- W3 v2: fonts without italics; free-layout slides following the original deck ---------- */
+.qbox p,.tt .sub,.quote,.voices p{font-style:normal}
+.abs{position:absolute}
+.shot{position:absolute;display:block;border:1px solid var(--rule);box-shadow:0 8px 24px rgba(22,28,40,.13);background:#fff}
+.callout{position:absolute;padding:14px 24px;border-radius:4px;font:500 23px/1.35 var(--sans);text-align:center;color:var(--ink);box-shadow:0 6px 18px rgba(22,28,40,.2);text-wrap:balance}
+.callout.a{background:var(--gold-t)} .callout.b{background:var(--tint)}
+.flag{display:flex;width:66px;height:42px;margin:0 0 26px}
+.flag i{flex:1} .flag i:nth-child(1){background:#2B4FA0} .flag i:nth-child(2){background:#fff} .flag i:nth-child(3){background:#D2343B}
+.tt h1.caps{font:700 56px/1.05 var(--serif);letter-spacing:.01em;text-transform:uppercase;margin:0 0 14px}
+.tt .sub2{font:400 30px/1.3 var(--sans);color:var(--on-dark);margin:0 0 54px}
+.tt .ln{font-size:21px;color:var(--on-dark);margin:0 0 54px}
+.tt .ln.nm{color:#F2F0EA;font-weight:600;margin:0}
+/* facts */
+.fct{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+.fct b{font:600 64px/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.fct span{font-size:20px;line-height:1.25;color:var(--ink2)}
+.fct span em{font-style:normal;display:block;font-weight:600;color:var(--ink)}
+/* icon hub (educational visions) */
+.hub .it{position:absolute;display:flex;align-items:center;gap:22px;width:520px}
+.hub .it.l{flex-direction:row-reverse;text-align:right}
+.hub .it p{font-size:20.5px;line-height:1.4;color:var(--ink2)}
+.hub .disc{width:84px;height:84px}
+.hub .disc svg{width:40px;height:40px}
+/* rows with icons (laïcité) */
+.lrow{display:grid;grid-template-columns:70px 1fr;gap:22px;align-items:center;background:var(--tint);border-radius:6px;padding:20px 30px}
+.lrow svg{width:48px;height:48px;color:var(--accent)}
+.lrow p{font-size:22px;line-height:1.42;color:var(--ink)}
+/* Napoleon panel */
+.nap ul{margin:0;padding:0;list-style:none}
+.nap li{position:relative;padding-left:22px;font-size:20.5px;line-height:1.42;color:var(--ink);margin:0 0 12px}
+.nap li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.nap li li{margin:8px 0 0 6px} .nap li li::before{background:var(--rust);border-radius:1px;transform:rotate(45deg)}
+.nap b{font-weight:650}
+/* road */
+.road .blk{position:absolute;width:420px}
+.road h3{font:650 21px/1.2 var(--sans);color:var(--accent);margin:0 0 8px}
+.road ul.b{font-size:17px} .road ul.b li{margin-bottom:4px;padding-left:18px;line-height:1.35}
+.road ul.b li::before{width:6px;height:6px}
+/* common core labels */
+.ccl{position:absolute;font:600 22px/1.3 var(--sans);width:270px}
+/* philosophy boxes */
+.ph4{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
+.ph4 div{min-height:204px;display:flex;align-items:center;padding:24px 30px;border-radius:3px;color:#fff;font:500 25px/1.35 var(--sans);box-shadow:0 6px 16px rgba(22,28,40,.15)}
+/* higher education, original layout */
+.heo{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.heo .im{height:236px;background-size:cover;background-position:center;margin-bottom:16px}
+.heo h2{font:650 20px/1.25 var(--sans);text-align:center;margin:0 0 14px;color:var(--ink)}
+.heo ul.b{font-size:19px} .heo ul.b li{margin-bottom:8px}
+/* ENA text */
+.enat p{font-size:20.5px;line-height:1.42;color:var(--ink);margin:0 0 14px}
+.enat h3{font:650 21px/1.2 var(--sans);color:var(--accent);margin:26px 0 12px}
+/* summary over photo */
+.sumbox{position:absolute;left:60px;top:150px;width:780px;background:rgba(22,28,40,.78);border-radius:4px;padding:34px 40px 36px;color:#fff}
+.sumbox h1{font:650 36px/1.15 var(--serif);margin:0 0 22px}
+.sumbox ul.b{font-size:21.5px} .sumbox ul.b li{color:#F2F0EA;margin-bottom:12px} .sumbox ul.b li::before{background:#fff}
+.act .qs ol{margin:14px 0 0;padding-left:44px;font:500 34px/1.3 var(--serif)}
+.act .q2{font:500 34px/1.3 var(--serif);text-wrap:pretty}
 </style>
 </head>
 <body>
