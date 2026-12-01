@@ -767,6 +767,33 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
 .cgrid .cn{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font:700 17px/1 var(--sans)}
 .cgrid .pnl.r .cn{background:var(--rust)} .cgrid .pnl.g .cn{background:var(--gold)} .cgrid .pnl.ov .cn{background:var(--pink-l);color:var(--accent-d)}
 .cgrid p{font-size:19px;line-height:1.45;color:var(--ink2)} .cgrid p b{color:var(--ink);font-weight:650}
+/* ---------- W2 v3: PISA 2025 drop animation, GTSI list, tertiary, conclusions ---------- */
+@keyframes slideL{from{transform:translateX(var(--dx))}to{transform:translateX(0)}}
+.js .mv.on{animation:slideL 1.6s cubic-bezier(.55,0,.25,1) both}
+.js .grow{stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s cubic-bezier(.55,0,.25,1),opacity .3s}
+.js .grow.on{stroke-dashoffset:0}
+.js .late{transition:opacity .5s ease 1.5s}
+@media print{.mv{animation:none!important;transform:none!important}.grow{stroke-dashoffset:0!important}.late{transition:none!important}}
+.gl{left:752px;top:112px;width:462px;background:#fff;border:1px solid var(--rule);border-radius:6px;box-shadow:0 10px 28px rgba(20,32,42,.10);padding:18px 22px 16px}
+.gl .glh{font:650 17px/1.2 var(--sans);color:var(--accent);margin-bottom:10px}
+.gl ul{list-style:none;margin:0;padding:0}
+.gl li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.36;color:var(--ink);margin-bottom:6px}
+.gl li::before{content:"";position:absolute;left:1px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tq .pnl{padding:18px 24px 20px}
+.tq .bn{font-size:62px;min-width:76px}
+.tq .ph{font-size:22px}
+.tq p{font-size:18.5px}
+.bolo{margin:0} .bolo .bl{font-size:21px}
+.bbar{height:56px} .bbar span{font-size:19px}
+.tq2{margin:0;grid-template-columns:1fr 470px}
+.tq2 .note{font-size:18.5px;padding:16px 22px}
+.cg4{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cg4 .pnl{display:flex;gap:18px;align-items:flex-start;padding:28px 30px 30px;min-height:150px}
+.cg4 .cn{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;font:700 20px/1 var(--sans)}
+.cg4 .pnl.r .cn{background:var(--rust)} .cg4 .pnl.g .cn{background:var(--gold)} .cg4 .pnl:nth-child(2) .cn{background:var(--slate)}
+.cg4 p{font-size:24px;line-height:1.4;color:var(--ink2)} .cg4 p b{color:var(--ink);font-weight:650}
+.adm .ah{margin-bottom:40px}
+.adm ul.b{font-size:23px} .adm ul.b li{margin-bottom:22px}
 </style>
 </head>
 <body>
