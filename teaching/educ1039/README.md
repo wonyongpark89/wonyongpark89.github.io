@@ -4,6 +4,7 @@ Slide decks for EDUC1039 Education Across the World, served with GitHub Pages.
 
 | Week | Topic | Lecture |
 |---|---|---|
+| 2 | Education in Finland | [slides](https://www.wonyongpark.com/teaching/educ1039/w2/lecture/) · [PDF](w2/EDUC1039-W2-Lecture-slides.pdf) |
 | 3 | Education in France | [slides](https://www.wonyongpark.com/teaching/educ1039/w3/lecture/) · [PDF](w3/EDUC1039-W3-Lecture-slides.pdf) |
 
 Sources live in `<week>/src/` (`lecture.html`, shared `_head.html` and `_tail.html`, `img/`, `icons/`).
