@@ -795,6 +795,32 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
 .adm .ah{margin-bottom:40px}
 .adm ul.b{font-size:23px} .adm ul.b li{margin-bottom:22px}
 </style>
+<style id="educ1039-figure-motion">
+/* Presentation-only motion. The overview and printed figures stay unchanged. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .present .frame.cur [data-educ-motion="figure"] {
+    animation: educ1039FigureIn 560ms ease-out both;
+  }
+  .present .frame.cur svg[data-educ-motion="trend"] g[data-s].on path[data-educ-stroke] {
+    animation: educ1039Draw 660ms cubic-bezier(.3,.1,.2,1) both;
+  }
+  .present .frame.cur svg[data-educ-motion="trend"] g[data-s].on path[stroke-dasharray],
+  .present .frame.cur svg[data-educ-motion="trend"] g[data-s].on circle {
+    animation: educ1039FigureIn 350ms ease-out 240ms both;
+  }
+  .present .frame.cur svg[data-educ-motion="bars"] rect[data-educ-bar] {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: educ1039BarIn 620ms cubic-bezier(.2,.65,.3,1) both;
+  }
+}
+@keyframes educ1039FigureIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes educ1039Draw {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  to   { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+@keyframes educ1039BarIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
