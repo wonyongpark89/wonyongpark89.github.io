@@ -941,6 +941,36 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
 .rf.roomy .ic{width:52px;height:52px}.rf.roomy .ic svg{width:25px;height:25px}
 .rf.roomy>div{grid-template-columns:auto 1fr;gap:20px}
 </style>
+<style id="educ1039-figure-motion">
+/* Presentation-only chart motion (v2). Overview, print and reduced-motion show final figures. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .present .frame.cur [data-educ-motion="figure"] { animation: educ1039FigureIn 560ms ease-out both; }
+  .present .frame.cur [data-educ-motion="trend"] path[data-educ-stroke] { animation: educ1039Draw 900ms cubic-bezier(.3,.1,.2,1) both; }
+  .present .frame.cur [data-educ-motion="trend"] circle,
+  .present .frame.cur [data-educ-motion="trend"] path[stroke-dasharray]:not([data-educ-stroke]) { animation: educ1039FigureIn 350ms ease-out 520ms both; }
+  .present .frame.cur [data-educ-bar] { transform-box: fill-box; transform-origin: left center; animation: educ1039BarIn 760ms cubic-bezier(.2,.65,.3,1) var(--bd,0ms) both; }
+  .present .frame.cur [data-educ-vbar] { transform-box: fill-box; transform-origin: center bottom; animation: educ1039VBarIn 760ms cubic-bezier(.2,.65,.3,1) var(--bd,0ms) both; }
+  .present .frame.cur [data-educ-label] { animation: educ1039FigureIn 320ms ease-out calc(var(--bd,0ms) + 520ms) both; }
+  /* replay when a hidden click-step is revealed */
+  .present .frame.cur [data-s]:not(.on) [data-educ-stroke], .present .frame.cur [data-s]:not(.on)[data-educ-motion] [data-educ-stroke],
+  .present .frame.cur [data-s]:not(.on) [data-educ-motion="trend"] circle, .present .frame.cur [data-s]:not(.on) circle,
+  .present .frame.cur [data-s]:not(.on) [data-educ-bar], .present .frame.cur [data-s]:not(.on)[data-educ-bar],
+  .present .frame.cur [data-s]:not(.on) [data-educ-vbar], .present .frame.cur [data-s]:not(.on)[data-educ-vbar],
+  .present .frame.cur [data-s]:not(.on) [data-educ-label], .present .frame.cur [data-s]:not(.on)[data-educ-label],
+  .present .frame.cur [data-s]:not(.on)[data-educ-motion="figure"] { animation: none; }
+}
+@keyframes educ1039FigureIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes educ1039Draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes educ1039BarIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes educ1039VBarIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* vertical bars revealed with their step (replaces the "pop" effect on bar charts) */
+.js .vb,.js .vbg rect{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.65,.3,1) var(--d,0s)}
+.js .on .vb,.js .vb.on,.js .on .vbg rect,.js .vbg.on rect{transform:none}
+.js .vbg text{opacity:0;transition:opacity .35s ease calc(var(--d,0s) + .6s)}
+.js .on .vbg text,.js .vbg.on text{opacity:1}
+@media (prefers-reduced-motion:reduce){.js .vb,.js .vbg rect{transform:none!important;transition:none!important}.js .vbg text{opacity:1!important}}
+@media print{.vb,.vbg rect{transform:none!important;transition:none!important}.vbg text{opacity:1!important;transition:none!important}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>

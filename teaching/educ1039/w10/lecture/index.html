@@ -944,6 +944,36 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
 .rf.roomy>div{grid-template-columns:auto 1fr;gap:20px}
 .slide p > svg{width:100%;height:100%;display:block}
 </style>
+<style id="educ1039-figure-motion">
+/* Presentation-only chart motion (v2). Overview, print and reduced-motion show final figures. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .present .frame.cur [data-educ-motion="figure"] { animation: educ1039FigureIn 560ms ease-out both; }
+  .present .frame.cur [data-educ-motion="trend"] path[data-educ-stroke] { animation: educ1039Draw 900ms cubic-bezier(.3,.1,.2,1) both; }
+  .present .frame.cur [data-educ-motion="trend"] circle,
+  .present .frame.cur [data-educ-motion="trend"] path[stroke-dasharray]:not([data-educ-stroke]) { animation: educ1039FigureIn 350ms ease-out 520ms both; }
+  .present .frame.cur [data-educ-bar] { transform-box: fill-box; transform-origin: left center; animation: educ1039BarIn 760ms cubic-bezier(.2,.65,.3,1) var(--bd,0ms) both; }
+  .present .frame.cur [data-educ-vbar] { transform-box: fill-box; transform-origin: center bottom; animation: educ1039VBarIn 760ms cubic-bezier(.2,.65,.3,1) var(--bd,0ms) both; }
+  .present .frame.cur [data-educ-label] { animation: educ1039FigureIn 320ms ease-out calc(var(--bd,0ms) + 520ms) both; }
+  /* replay when a hidden click-step is revealed */
+  .present .frame.cur [data-s]:not(.on) [data-educ-stroke], .present .frame.cur [data-s]:not(.on)[data-educ-motion] [data-educ-stroke],
+  .present .frame.cur [data-s]:not(.on) [data-educ-motion="trend"] circle, .present .frame.cur [data-s]:not(.on) circle,
+  .present .frame.cur [data-s]:not(.on) [data-educ-bar], .present .frame.cur [data-s]:not(.on)[data-educ-bar],
+  .present .frame.cur [data-s]:not(.on) [data-educ-vbar], .present .frame.cur [data-s]:not(.on)[data-educ-vbar],
+  .present .frame.cur [data-s]:not(.on) [data-educ-label], .present .frame.cur [data-s]:not(.on)[data-educ-label],
+  .present .frame.cur [data-s]:not(.on)[data-educ-motion="figure"] { animation: none; }
+}
+@keyframes educ1039FigureIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes educ1039Draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes educ1039BarIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes educ1039VBarIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* vertical bars revealed with their step (replaces the "pop" effect on bar charts) */
+.js .vb,.js .vbg rect{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.65,.3,1) var(--d,0s)}
+.js .on .vb,.js .vb.on,.js .on .vbg rect,.js .vbg.on rect{transform:none}
+.js .vbg text{opacity:0;transition:opacity .35s ease calc(var(--d,0s) + .6s)}
+.js .on .vbg text,.js .vbg.on text{opacity:1}
+@media (prefers-reduced-motion:reduce){.js .vb,.js .vbg rect{transform:none!important;transition:none!important}.js .vbg text{opacity:1!important}}
+@media print{.vb,.vbg rect{transform:none!important;transition:none!important}.vbg text{opacity:1!important;transition:none!important}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -1068,8 +1098,8 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
   <p style="font:650 22px/1.35 var(--serif);color:var(--accent);margin:0 0 28px">Education in Brazil is managed under a “Collaboration Regime” involving the Union, 26 States, and 5,570 Municipalities.</p>
   <div class="pgrid c3" style="margin-bottom:26px">
     <div class="pnl t" data-s="1"><p style="font:700 44px/1 var(--serif);color:var(--accent);margin:0 0 8px">1</p><p class="ph" style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke- stroke-linecap="round" stroke-linejoin="round" ><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>The Union (Federal)</p><p style="font-size:18.5px;line-height:1.45">Responsible for setting national standards (<b>BNCC</b>), redistribution, and running the elite <b>Federal Universities</b>.</p></div>
-    <div class="pnl g" data-s="2"><p style="font:700 44px/1 var(--serif);color:var(--rust);margin:0 0 8px">26</p><p class="ph" style="display:flex;gap:10px;align-items:center;color:var(--rust-d)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke- stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>The States</p><p style="font-size:18.5px;line-height:1.45">Primarily responsible for <b>Ensino Médio</b> (Upper Secondary) and the final years of fundamental school.</p></div>
-    <div class="pnl" data-s="3"><p style="font:700 44px/1 var(--serif);color:var(--accent-d);margin:0 0 8px">5,570</p><p class="ph" style="display:flex;gap:10px;align-items:center;color:var(--accent-d)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke- stroke-linecap="round" stroke-linejoin="round" ><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg>Municipalities</p><p style="font-size:18.5px;line-height:1.45">The “front line” providers. They manage <b>early childhood care</b> (Creches) and the first 5 years of primary school.</p></div>
+    <div class="pnl g" data-s="2"><p style="font:700 44px/1 var(--serif);color:var(--rust);margin:0 0 8px" data-count="900">26</p><p class="ph" style="display:flex;gap:10px;align-items:center;color:var(--rust-d)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke- stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>The States</p><p style="font-size:18.5px;line-height:1.45">Primarily responsible for <b>Ensino Médio</b> (Upper Secondary) and the final years of fundamental school.</p></div>
+    <div class="pnl" data-s="3"><p style="font:700 44px/1 var(--serif);color:var(--accent-d);margin:0 0 8px" data-count>5,570</p><p class="ph" style="display:flex;gap:10px;align-items:center;color:var(--accent-d)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke- stroke-linecap="round" stroke-linejoin="round" ><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg>Municipalities</p><p style="font-size:18.5px;line-height:1.45">The “front line” providers. They manage <b>early childhood care</b> (Creches) and the first 5 years of primary school.</p></div>
   </div>
   <p style="font-size:19.5px;color:var(--ink2)" data-s="4">This division often leads to <b style="color:var(--ink)">coordination failures</b>, as a child may move between three different government networks as they progress through school.</p>
   </div>
@@ -1321,7 +1351,7 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
   <p style="font:650 22px/1.35 var(--serif);color:var(--accent);margin:0 0 30px">Functional illiteracy remains a national emergency, affecting nearly 30% of the adult population.</p>
   <div class="pgrid c3">
     <div class="pnl t" data-s="1" style="min-height:230px"><p style="font:700 56px/1 var(--serif);color:var(--accent);margin:0 0 12px">5.3%</p><p class="ph">Absolute Illiteracy</p><p style="font-size:18.5px">Most Brazilians can sign their name. This is a historical victory.</p></div>
-    <div class="pnl g" data-s="2" style="min-height:230px"><p style="font:700 56px/1 var(--serif);color:var(--rust);margin:0 0 12px">29%</p><p class="ph" style="color:var(--rust-d)">Functional Illiteracy</p><p style="font-size:18.5px">Nearly 1 in 3 Brazilians cannot extract information from a complex text or perform a multi-step calculation. Among youth (15–29), this rate recently <b>rose to 16%</b>.</p></div>
+    <div class="pnl g" data-s="2" style="min-height:230px"><p style="font:700 56px/1 var(--serif);color:var(--rust);margin:0 0 12px" data-count>29%</p><p class="ph" style="color:var(--rust-d)">Functional Illiteracy</p><p style="font-size:18.5px">Nearly 1 in 3 Brazilians cannot extract information from a complex text or perform a multi-step calculation. Among youth (15–29), this rate recently <b>rose to 16%</b>.</p></div>
     <div class="pnl" data-s="3" style="min-height:230px"><p style="font:700 56px/1 var(--serif);color:var(--accent-d);margin:0 0 12px">10%</p><p class="ph" style="color:var(--accent-d)">Proficient</p><p style="font-size:18.5px">Only 10% of Brazilian adults can handle complex tasks, synthesize info, and evaluate arguments.</p></div>
   </div>
   </div>
@@ -1352,7 +1382,7 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
   <p style="font:650 22px/1.35 var(--serif);color:var(--accent);margin:0 0 26px">The 2012 Quota Law (revised in 2023) has fundamentally changed the racial and social face of Brazil’s top universities.</p>
   <div style="display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:center">
     <div style="font-size:20.5px;line-height:1.5"><p style="margin:0 0 18px"><b>The Law:</b> Reserves <b>50%</b> of seats in Federal Universities for public school graduates, with sub-quotas for low-income and Black, Brown, and Indigenous (PPI) students.</p><p style="margin:0">In 2026, the share of Black and Brown students in federal universities has reached approximately <b>50%</b>, up from just 34% in 2003.</p></div>
-    <div data-s="1"><p style="font:650 19px/1.2 var(--sans);margin:0 0 8px">Federal university student profile, 2003 vs 2023</p><svg data-s="0" viewBox="0 0 520 330" width="520" height="330" font-family="Instrument Sans, sans-serif" role="img" aria-label="Federal university students: Black and Brown share rose from about 34% in 2003 to about 50% in 2023, while the White share fell from about 59% to about 38%" style="display:block"><line x1="40" y1="270.0" x2="510" y2="270.0" stroke="#E4E2DC"/><text x="32" y="275.0" font-size="13" fill="#43515E" text-anchor="end">0%</text><line x1="40" y1="202.0" x2="510" y2="202.0" stroke="#E4E2DC"/><text x="32" y="207.0" font-size="13" fill="#43515E" text-anchor="end">20%</text><line x1="40" y1="134.0" x2="510" y2="134.0" stroke="#E4E2DC"/><text x="32" y="139.0" font-size="13" fill="#43515E" text-anchor="end">40%</text><line x1="40" y1="66.0" x2="510" y2="66.0" stroke="#E4E2DC"/><text x="32" y="71.0" font-size="13" fill="#43515E" text-anchor="end">60%</text><g class="pop" style="--d:0.00s"><rect x="90" y="69" width="72" height="201" rx="3" fill="#9AA3AD"/><text x="126" y="61" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~59%</text><text x="126" y="290" font-size="14" fill="#43515E" text-anchor="middle">2003</text></g><g class="pop" style="--d:0.15s"><rect x="174" y="141" width="72" height="129" rx="3" fill="#0B2F57"/><text x="210" y="133" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~38%</text><text x="210" y="290" font-size="14" fill="#43515E" text-anchor="middle">2023</text></g><text x="168" y="316" font-size="17" font-weight="700" fill="#14202A" text-anchor="middle">White</text><g class="pop" style="--d:0.30s"><rect x="320" y="154" width="72" height="116" rx="3" fill="#9AA3AD"/><text x="356" y="146" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~34%</text><text x="356" y="290" font-size="14" fill="#43515E" text-anchor="middle">2003</text></g><g class="pop" style="--d:0.45s"><rect x="404" y="100" width="72" height="170" rx="3" fill="#1B6B3A"/><text x="440" y="92" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~50%</text><text x="440" y="290" font-size="14" fill="#43515E" text-anchor="middle">2023</text></g><text x="398" y="316" font-size="17" font-weight="700" fill="#14202A" text-anchor="middle">Black/Brown</text></svg></div>
+    <div data-s="1"><p style="font:650 19px/1.2 var(--sans);margin:0 0 8px">Federal university student profile, 2003 vs 2023</p><svg data-s="0" viewBox="0 0 520 330" width="520" height="330" font-family="Instrument Sans, sans-serif" role="img" aria-label="Federal university students: Black and Brown share rose from about 34% in 2003 to about 50% in 2023, while the White share fell from about 59% to about 38%" style="display:block"><line x1="40" y1="270.0" x2="510" y2="270.0" stroke="#E4E2DC"/><text x="32" y="275.0" font-size="13" fill="#43515E" text-anchor="end">0%</text><line x1="40" y1="202.0" x2="510" y2="202.0" stroke="#E4E2DC"/><text x="32" y="207.0" font-size="13" fill="#43515E" text-anchor="end">20%</text><line x1="40" y1="134.0" x2="510" y2="134.0" stroke="#E4E2DC"/><text x="32" y="139.0" font-size="13" fill="#43515E" text-anchor="end">40%</text><line x1="40" y1="66.0" x2="510" y2="66.0" stroke="#E4E2DC"/><text x="32" y="71.0" font-size="13" fill="#43515E" text-anchor="end">60%</text><g class="vbg" style="--d:0.00s"><rect x="90" y="69" width="72" height="201" rx="3" fill="#9AA3AD"/><text x="126" y="61" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~59%</text><text x="126" y="290" font-size="14" fill="#43515E" text-anchor="middle">2003</text></g><g class="vbg" style="--d:0.15s"><rect x="174" y="141" width="72" height="129" rx="3" fill="#0B2F57"/><text x="210" y="133" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~38%</text><text x="210" y="290" font-size="14" fill="#43515E" text-anchor="middle">2023</text></g><text x="168" y="316" font-size="17" font-weight="700" fill="#14202A" text-anchor="middle">White</text><g class="vbg" style="--d:0.30s"><rect x="320" y="154" width="72" height="116" rx="3" fill="#9AA3AD"/><text x="356" y="146" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~34%</text><text x="356" y="290" font-size="14" fill="#43515E" text-anchor="middle">2003</text></g><g class="vbg" style="--d:0.45s"><rect x="404" y="100" width="72" height="170" rx="3" fill="#1B6B3A"/><text x="440" y="92" font-size="18" font-weight="700" fill="#14202A" text-anchor="middle">~50%</text><text x="440" y="290" font-size="14" fill="#43515E" text-anchor="middle">2023</text></g><text x="398" y="316" font-size="17" font-weight="700" fill="#14202A" text-anchor="middle">Black/Brown</text></svg></div>
   </div>
   </div>
   <aside class="notes">Cotas means quotas. The law reserves 50% of seats in federal universities for students from public schools, with sub-quotas for low-income students and PPI students. Targeted policy can change the social composition of elite institutions relatively quickly, even when school-level inequalities persist. The White shares in the chart are approximate, read from the original chart.</aside>
@@ -1556,6 +1586,35 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
     br.addEventListener('click',function(e){e.stopPropagation();reset();this.blur();});
     draw();
   });
+})();
+</script>
+<script id="educ1039-countup">
+/* Count-up for headline numbers marked data-count (optional value = duration in ms). */
+(function(){
+  var root=document.documentElement;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('[data-count]'));
+  if(!els.length)return;
+  els.forEach(function(el){
+    el._final=el.textContent;var m=el._final.match(/\d[\d,]*(?:\.\d+)?/);
+    if(!m){el._skip=1;return;}
+    el._pre=el._final.slice(0,m.index);el._suf=el._final.slice(m.index+m[0].length);
+    el._num=parseFloat(m[0].replace(/,/g,''));el._dec=(m[0].split('.')[1]||'').length;el._comma=m[0].indexOf(',')>=0;el._st=0;
+  });
+  function fmt(el,v){var s=v.toFixed(el._dec);if(el._comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}return el._pre+s+el._suf;}
+  function vis(el,f){if(!f.classList.contains('cur'))return false;for(var n=el;n&&n!==f;n=n.parentElement){if(n.hasAttribute('data-s')&&!n.classList.contains('on'))return false;}return true;}
+  function run(el){el._st=1;var t0=null,dur=+el.getAttribute('data-count')||1300;
+    function step(t){if(el._st!==1)return;if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+      if(k<1){el.textContent=fmt(el,el._num*e);requestAnimationFrame(step);}else{el.textContent=el._final;el._st=2;}}
+    el.textContent=fmt(el,0);requestAnimationFrame(step);}
+  function check(){var pres=root.classList.contains('present')&&!(window.matchMedia&&matchMedia('print').matches);
+    els.forEach(function(el){if(el._skip)return;var f=el.closest('.frame');var v=pres&&f&&vis(el,f);
+      if(v&&el._st===0)run(el);else if(!v&&el._st!==0){el._st=0;el.textContent=el._final;}});}
+  window.addEventListener('beforeprint',function(){els.forEach(function(el){if(!el._skip){el._st=2;el.textContent=el._final;}});});
+  var mo=new MutationObserver(check);
+  mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  mo.observe(root,{attributes:true,attributeFilter:['class']});
+  check();
 })();
 </script>
 </body>
