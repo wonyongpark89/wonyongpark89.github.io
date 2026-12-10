@@ -956,12 +956,6 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
 @keyframes educ1039BarIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes educ1039VBarIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 /* vertical bars revealed with their step (replaces the "pop" effect on bar charts) */
-.js .vb,.js .vbg rect{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.65,.3,1) var(--d,0s)}
-.js .on .vb,.js .vb.on,.js .on .vbg rect,.js .vbg.on rect{transform:none}
-.js .vbg text{opacity:0;transition:opacity .35s ease calc(var(--d,0s) + .6s)}
-.js .on .vbg text,.js .vbg.on text{opacity:1}
-@media (prefers-reduced-motion:reduce){.js .vb,.js .vbg rect{transform:none!important;transition:none!important}.js .vbg text{opacity:1!important}}
-@media print{.vb,.vbg rect{transform:none!important;transition:none!important}.vbg text{opacity:1!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1281,7 +1275,7 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
   <h1 class="t">Fewer graduates, but a strong route into work</h1>
   <div class="vc">
   <div style="display:grid;grid-template-columns:560px 1fr;gap:50px;align-items:center">
-    <div><p style="font:650 20px/1.25 var(--serif);margin:0 0 4px">Unemployment rate, 25–34 year-olds in Germany</p><svg data-s="0" viewBox="0 0 560 360" width="560" height="360" font-family="Instrument Sans, sans-serif" role="img" aria-label="Unemployment rates of 25 to 34 year-olds in Germany: 9.3% without upper secondary qualification, 3.3% with upper secondary, 3.5% with tertiary"><line x1="30" y1="280" x2="540" y2="280" stroke="#9AA3AD" stroke-width="1.5"/><g class="vbg" style="--d:0.00s"><rect x="70" y="57" width="110" height="223" rx="4" fill="#A3262A"/><text x="125" y="45" font-size="26" font-weight="700" fill="#A3262A" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif">9.3%</text></g><text x="125" y="306" font-size="17" font-weight="600" fill="#14202A" text-anchor="middle">Below upper</text><text x="125" y="328" font-size="15" fill="#43515E" text-anchor="middle">secondary</text><g class="vbg" style="--d:0.15s"><rect x="240" y="201" width="110" height="79" rx="4" fill="#6B7682"/><text x="295" y="189" font-size="26" font-weight="700" fill="#6B7682" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif">3.3%</text></g><text x="295" y="306" font-size="17" font-weight="600" fill="#14202A" text-anchor="middle">Upper secondary</text><text x="295" y="328" font-size="15" fill="#43515E" text-anchor="middle">(incl. vocational)</text><g class="vbg" style="--d:0.30s"><rect x="410" y="196" width="110" height="84" rx="4" fill="#6B7682"/><text x="465" y="184" font-size="26" font-weight="700" fill="#6B7682" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif">3.5%</text></g><text x="465" y="306" font-size="17" font-weight="600" fill="#14202A" text-anchor="middle">Tertiary</text><text x="465" y="328" font-size="15" fill="#43515E" text-anchor="middle"></text></svg></div>
+    <div><p style="font:650 20px/1.25 var(--serif);margin:0 0 4px">Unemployment rate, 25–34 year-olds in Germany</p><svg data-s="0" viewBox="0 0 560 360" width="560" height="360" font-family="Instrument Sans, sans-serif" role="img" aria-label="Unemployment rates of 25 to 34 year-olds in Germany: 9.3% without upper secondary qualification, 3.3% with upper secondary, 3.5% with tertiary"><line x1="30" y1="280" x2="540" y2="280" stroke="#9AA3AD" stroke-width="1.5"/><g style="--bd:0.00s"><rect data-educ-vbar x="70" y="57" width="110" height="223" rx="4" fill="#A3262A"/><text data-educ-label x="125" y="45" font-size="26" font-weight="700" fill="#A3262A" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif">9.3%</text></g><text x="125" y="306" font-size="17" font-weight="600" fill="#14202A" text-anchor="middle">Below upper</text><text x="125" y="328" font-size="15" fill="#43515E" text-anchor="middle">secondary</text><g style="--bd:0.15s"><rect data-educ-vbar x="240" y="201" width="110" height="79" rx="4" fill="#6B7682"/><text data-educ-label x="295" y="189" font-size="26" font-weight="700" fill="#6B7682" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif">3.3%</text></g><text x="295" y="306" font-size="17" font-weight="600" fill="#14202A" text-anchor="middle">Upper secondary</text><text x="295" y="328" font-size="15" fill="#43515E" text-anchor="middle">(incl. vocational)</text><g style="--bd:0.30s"><rect data-educ-vbar x="410" y="196" width="110" height="84" rx="4" fill="#6B7682"/><text data-educ-label x="465" y="184" font-size="26" font-weight="700" fill="#6B7682" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif">3.5%</text></g><text x="465" y="306" font-size="17" font-weight="600" fill="#14202A" text-anchor="middle">Tertiary</text><text x="465" y="328" font-size="15" fill="#43515E" text-anchor="middle"></text></svg></div>
     <div style="display:grid;gap:14px">
       <div class="tile" data-s="1"><b>40% <small>vs OECD 48%</small></b><p>of young adults hold a tertiary degree: below average, though up from 33% in 2019</p></div>
       <div class="tile" data-s="2"><b>90% <small>vs OECD 77%</small></b><p>of upper secondary vocational students are in programmes giving direct access to tertiary education</p></div>
@@ -1397,6 +1391,7 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
     stopVideos(frames[idx]);
     frames[idx].classList.remove('cur');
     idx=i; var f=frames[idx];
+    if(!full){show(f,-1);f.classList.add('cur');void f.offsetWidth;}
     show(f,full?f._max:0);
     f.classList.add('cur');
     if(history.replaceState)history.replaceState(null,'','#'+(idx+1));

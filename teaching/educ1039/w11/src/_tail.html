@@ -32,6 +32,7 @@
     stopVideos(frames[idx]);
     frames[idx].classList.remove('cur');
     idx=i; var f=frames[idx];
+    if(!full){show(f,-1);f.classList.add('cur');void f.offsetWidth;}
     show(f,full?f._max:0);
     f.classList.add('cur');
     if(history.replaceState)history.replaceState(null,'','#'+(idx+1));

@@ -968,12 +968,6 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
 @keyframes educ1039BarIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes educ1039VBarIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 /* vertical bars revealed with their step (replaces the "pop" effect on bar charts) */
-.js .vb,.js .vbg rect{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.65,.3,1) var(--d,0s)}
-.js .on .vb,.js .vb.on,.js .on .vbg rect,.js .vbg.on rect{transform:none}
-.js .vbg text{opacity:0;transition:opacity .35s ease calc(var(--d,0s) + .6s)}
-.js .on .vbg text,.js .vbg.on text{opacity:1}
-@media (prefers-reduced-motion:reduce){.js .vb,.js .vbg rect{transform:none!important;transition:none!important}.js .vbg text{opacity:1!important}}
-@media print{.vb,.vbg rect{transform:none!important;transition:none!important}.vbg text{opacity:1!important;transition:none!important}}
 </style>
 <style>@media screen and (prefers-reduced-motion:no-preference){.present .frame.cur .gdpf{animation:educ1039FigureIn 1.6s ease .5s both}}</style>
 </head>
@@ -1375,6 +1369,7 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
     stopVideos(frames[idx]);
     frames[idx].classList.remove('cur');
     idx=i; var f=frames[idx];
+    if(!full){show(f,-1);f.classList.add('cur');void f.offsetWidth;}
     show(f,full?f._max:0);
     f.classList.add('cur');
     if(history.replaceState)history.replaceState(null,'','#'+(idx+1));
