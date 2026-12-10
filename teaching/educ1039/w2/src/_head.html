@@ -819,6 +819,23 @@ ul.b ul.d li::before{content:"–";background:none;width:auto;height:auto;top:0;
 @keyframes educ1039VBarIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 /* vertical bars revealed with their step (replaces the "pop" effect on bar charts) */
 </style>
+<style id="educ1039-arc">
+@media screen and (prefers-reduced-motion: no-preference){
+  .present .frame.cur [data-educ-arc]{animation:educ1039Arc var(--dur,700ms) linear var(--bd,0ms) both}
+  .present .frame.cur [data-s]:not(.on) [data-educ-arc],.present .frame.cur [data-s]:not(.on)[data-educ-arc]{animation:none}
+}
+@keyframes educ1039Arc{from{stroke-dasharray:0px 1000px}}
+</style>
+<style id="educ1039-bridge">
+.nxc{position:absolute;left:84px;bottom:46px;width:560px;background:color-mix(in srgb,var(--accent-d) 93%,transparent);border-radius:6px;padding:26px 34px 28px;color:#fff;box-shadow:0 10px 30px rgba(10,25,35,.3)}
+.nxc .k{font:650 16px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#F2C27A;margin:0 0 12px}
+.nxc h1{font:650 42px/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 8px;color:#fff}
+.nxc .s{font-size:22px;line-height:1.3;color:#E4E9F2;margin:0}
+.nxc .d{font:600 16px/1.35 var(--sans);color:#F2C27A;margin:14px 0 0}
+.nxcr{position:absolute;right:64px;bottom:12px;margin:0;font-size:11.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.refs{font-size:16px}.refs li{margin-bottom:9px;break-inside:avoid}
+.refg{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:14px}.refg .refs{font-size:18px;line-height:1.36;margin:0}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
